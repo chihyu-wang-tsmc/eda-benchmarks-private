@@ -1,0 +1,34 @@
+# eda-benchmarks-private
+
+**不公開的 repo，請勿改成公開或轉散布。**
+
+這裡存放公開測資 repo 因授權或著作權而沒有收錄的第三方程式與文件，只供內部留存。公開的測資總索引在 [eda-benchmarks](https://github.com/chihyu-wang-tsmc/eda-benchmarks)。
+
+所有檔案都從官方網站下載，內容沒有修改；每個子資料夾都附 `SHA256SUMS`。
+
+## ISPD2014/
+
+[ISPD 2014 比賽下載頁](https://www.ispd.cc/contests/14/web/downloads.html)上提供、但沒有放進公開 repo [ISPD2014_benchmarks](https://github.com/chihyu-wang-tsmc/ISPD2014_benchmarks) 的檔案。2026-12-04 下載，路徑和官方網站相同。
+
+| 檔案 | 內容 | 大小（bytes） | 授權與備註 |
+|---|---|---|---|
+| `nctugr/nctugr.tar.gz` | NCTUgr 全域繞線器 C++ API：標頭檔、靜態函式庫 `Router.a`、範例 `main.cpp`、`Makefile`、說明文件 `README.pdf` | 1,000,179 | 官方下載頁註明只限學術研究團體使用；產業或商業用途必須先聯絡作者 Wen-Hao Liu（dnoldnol@gmail.com）另簽授權。編譯需要 gcc 4.6.1 以上 |
+| `rippledp/rippledp.tgz` | RippleDP 詳細擺放器 C++ API（ISPD 2014 比賽版）：靜態函式庫 `rippledp.a`、`rippledp.h`、範例 `main.c`、`Makefile`、`README` | 168,876 | 版權屬香港中文大學 Department of Computer Science and Engineering（2014），聯絡人 William Wing-Kai Chow、Evangeline F.Y. Young。需要 Si2 的 LEF/DEF 5.7 parser（`libdef.a`、`liblef.a`） |
+| `doc/lefdefref.pdf` | LEF/DEF 5.7（2009）參考手冊 | 2,151,069 | Cadence 的文件 |
+| `bin/ispd2014_placement_checker` | DEF 擺放結果檢查程式，是 Perl 腳本（作者 David Chinnery） | 32,515 | 第一行的直譯器路徑是佔位字 `#!/path-to-perl/bin/perl`，請用 `perl ispd2014_placement_checker …` 執行 |
+
+### 核對
+
+```bash
+git clone https://github.com/chihyu-wang-tsmc/eda-benchmarks-private   # 需要這個私人 repo 的存取權限
+cd eda-benchmarks-private/ISPD2014
+sha256sum -c SHA256SUMS
+tar -xzf nctugr/nctugr.tar.gz -C nctugr      # 解出「NCTUgr API/」資料夾
+tar -xzf rippledp/rippledp.tgz -C rippledp
+```
+
+## 新增檔案的規則
+
+- 每個來源一個子資料夾（例如 `ISPD2015/`），保留官方網站上的相對路徑。
+- 子資料夾附 `SHA256SUMS`，並在這份 README 加一節，寫清楚來源網址、下載日期、每個檔案的授權限制。
+- 單檔超過 49 MiB 時切成 49 MiB 分割檔，做法和公開 repo 相同。
