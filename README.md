@@ -44,6 +44,22 @@ cd eda-benchmarks-private/ISPD2015
 sha256sum -c SHA256SUMS
 ```
 
+## ISPD2018/ 與 ISPD2019/
+
+ISPD 2018／2019 Initial Detailed Routing Contest 的官方評分工具包。測資本身在公開 repo [eda-benchmarks](https://github.com/chihyu-wang-tsmc/eda-benchmarks) 的 `ISPD2018/`、`ISPD2019/`。2026-12-05 從官方網站下載，內容沒有修改。
+
+| 檔案 | 內容 | 大小（bytes） |
+|---|---|---|
+| `ISPD2018/ispd18eval.tgz` | 評分程式 `ispd18eval`（Linux 執行檔）、`ispd18eval.sh`、給 Innovus 用的 `ispd18eval.tcl`、權重檔 `ispd18eval.w`、`README` | 1,013,063 |
+| `ISPD2019/ispd19eval.tgz` | 同上，2019 版（`ispd19eval` 執行檔、`.sh`、`.tcl`、`.w`、`README`） | 3,302,889 |
+
+兩包都要先裝好 Cadence Innovus，並把它加進 `PATH` 才能用。兩年的下載頁也都有 LEF/DEF 參考手冊，和 `ISPD2014/doc/lefdefref.pdf` 逐位元相同（SHA-256 一致），所以沒有重複收錄。
+
+```bash
+cd eda-benchmarks-private/ISPD2018 && sha256sum -c SHA256SUMS
+cd ../ISPD2019 && sha256sum -c SHA256SUMS
+```
+
 ## 新增檔案的規則
 
 - 每個來源一個子資料夾（例如 `ICCAD2015/`），保留官方網站上的相對路徑。
