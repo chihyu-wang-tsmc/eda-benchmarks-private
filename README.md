@@ -27,8 +27,25 @@ tar -xzf nctugr/nctugr.tar.gz -C nctugr      # 解出「NCTUgr API/」資料夾
 tar -xzf rippledp/rippledp.tgz -C rippledp
 ```
 
+## ISPD2015/
+
+[ISPD 2015 比賽下載頁](https://www.ispd.cc/contests/15/web/downloads.html)上提供、但沒有放進公開 repo [ISPD2015_benchmarks](https://github.com/chihyu-wang-tsmc/ISPD2015_benchmarks) 的檔案。2026-12-04 下載，路徑和官方網站相同。
+
+| 檔案 | 內容 | 大小（bytes） | 授權與備註 |
+|---|---|---|---|
+| `nctugr/nctugr.tar.gz` | NCTUgr 全域繞線器 C++ API | 1,000,179 | 和 `ISPD2014/nctugr/nctugr.tar.gz` 逐位元相同。授權限制同上：只限學術研究團體使用，產業或商業用途必須先聯絡作者 Wen-Hao Liu（dnoldnol@gmail.com）另簽授權 |
+| `rippledp/rippledp.tgz` | RippleDP 詳細擺放器 C++ API（ISPD 2015 比賽版）：`rippledp.a`、`rippledp.h`、範例 `main.c`、`Makefile`、`README` | 179,247 | 版權屬香港中文大學 Department of Computer Science and Engineering（2015），由 Evangeline F.Y. Young 教授與博士生 William Chow 提供。壓縮檔是在 macOS 上打包的，解開後會多出 `._*` 開頭的附屬檔，可以忽略 |
+| `bin/placement_checker` | DEF 擺放結果檢查程式（ISPD 2015 版，Perl 腳本，作者 David Chinnery），和 2014 版有 43 行差異 | 33,163 | 第一行的直譯器路徑是原作者環境的路徑，請用 `perl placement_checker …` 執行 |
+
+2015 下載頁上的 LEF/DEF 手冊只連到 Si2 網站，沒有提供檔案；官方說明它是同一份 2009 年版 LEF/DEF 5.7 參考手冊，已收在 `ISPD2014/doc/lefdefref.pdf`。
+
+```bash
+cd eda-benchmarks-private/ISPD2015
+sha256sum -c SHA256SUMS
+```
+
 ## 新增檔案的規則
 
-- 每個來源一個子資料夾（例如 `ISPD2015/`），保留官方網站上的相對路徑。
+- 每個來源一個子資料夾（例如 `ICCAD2015/`），保留官方網站上的相對路徑。
 - 子資料夾附 `SHA256SUMS`，並在這份 README 加一節，寫清楚來源網址、下載日期、每個檔案的授權限制。
 - 單檔超過 49 MiB 時切成 49 MiB 分割檔，做法和公開 repo 相同。
