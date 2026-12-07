@@ -60,6 +60,21 @@ cd eda-benchmarks-private/ISPD2018 && sha256sum -c SHA256SUMS
 cd ../ISPD2019 && sha256sum -c SHA256SUMS
 ```
 
+## ISPD2010_CNS/
+
+ISPD 2010 High Performance Clock Network Synthesis Contest 的評分腳本與 starter package。測資本身在公開 repo [eda-benchmarks](https://github.com/chihyu-wang-tsmc/eda-benchmarks) 的 `ISPD2010_CNS/`。2026-12-07 從[官方網站](https://www.ispd.cc/contests/10/ispd10cns.html)下載，內容沒有修改，路徑和官方網站或官方壓縮檔相同。
+
+| 檔案 | 內容 | 大小（bytes） | 授權與備註 |
+|---|---|---|---|
+| `final_results/eval2010v07.pl` | 評分腳本最終版（2010 年 3 月，Perl），從官方 `final_results.tar.gz` 解出 | 37,916 | 官方網頁沒有寫授權條款。執行需要 ngspice 和下面的模型卡 |
+| `starter_package.zip` | 官方 starter package：舊版評分腳本 `eval2010.pl`、模型卡 `tuned_45nm_HP.pm`、兩個 inverter subckt、格式說明、範例輸入與輸出、`notes.txt` | 13,381 | 模型卡是官方調整過的 PTM 45nm HP，源自 Arizona State University 的 PTM |
+
+```bash
+cd eda-benchmarks-private/ISPD2010_CNS
+sha256sum -c SHA256SUMS
+unzip starter_package.zip
+```
+
 ## 新增檔案的規則
 
 - 每個來源一個子資料夾（例如 `ICCAD2015/`），保留官方網站上的相對路徑。
